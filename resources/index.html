@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>System Explorer — GSoC Neutralinojs App</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+  <nav class="top-nav">
+    <a href="#system" class="nav-link active">System Info</a>
+    <a href="#files" class="nav-link">File Explorer</a>
+    <a href="#api" class="nav-link">API Coverage</a>
+    <a href="#research" class="nav-link">Research</a>
+  </nav>
+
+  <header>
+    <h1>System Explorer</h1>
+    <p class="subtitle">
+      A Neutralinojs exploratory application for GSoC preparation
+    </p>
+  </header>
+
+  <main>
+
+    <!-- ───────── System Section ───────── -->
+    <section id="system" class="page-section">
+      <div class="card">
+        <h2>System Context</h2>
+
+        <p class="dashboard-intro">
+          Basic application and environment metadata accessible through
+          the current Neutralinojs Native API surface.
+        </p>
+
+        <div id="sys-details">
+          <p class="placeholder">Loading…</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ───────── File Explorer Section ───────── -->
+    <section id="files" class="page-section">
+      <div class="card">
+        <h2>
+          File Explorer
+          <span id="current-dir" class="badge">./</span>
+        </h2>
+
+        <ul id="file-list">
+          <li class="placeholder">Loading…</li>
+        </ul>
+      </div>
+
+      <div id="file-preview-card" class="card hidden">
+        <h2>
+          File Preview:
+          <span id="preview-filename"></span>
+        </h2>
+        <pre id="preview-content"></pre>
+      </div>
+    </section>
+
+
+    <!-- ───────── API Coverage Section ───────── -->
+    <section id="api" class="page-section">
+      <div class="card">
+        <h2>Native API Coverage Dashboard</h2>
+
+        <p class="dashboard-intro">
+          Qualitative overview of Neutralinojs native API coverage
+          derived from hands-on exploration.
+        </p>
+
+        <div class="dashboard-grid">
+
+          <div class="dash-card status-available">
+            <div class="dash-header">
+              <span class="dash-title">Environment</span>
+              <span class="dash-badge badge-available">Available</span>
+            </div>
+            <p class="dash-desc">
+              Environment variables accessible via
+              <code>Neutralino.os.getEnv()</code>.
+            </p>
+          </div>
+
+          <div class="dash-card status-available">
+            <div class="dash-header">
+              <span class="dash-title">Filesystem</span>
+              <span class="dash-badge badge-available">Available</span>
+            </div>
+            <p class="dash-desc">
+              Directory listing and file operations
+              (<code>readDirectory</code>, <code>readFile</code>) supported.
+            </p>
+          </div>
+
+          <div class="dash-card status-limited">
+            <div class="dash-header">
+              <span class="dash-title">System Information</span>
+              <span class="dash-badge badge-limited">Limited</span>
+            </div>
+            <p class="dash-desc">
+              Basic OS detection via <code>NL_OS</code> exists,
+              but no architecture or hardware-level metrics.
+            </p>
+          </div>
+
+          <div class="dash-card status-missing">
+            <div class="dash-header">
+              <span class="dash-title">Process / Memory</span>
+              <span class="dash-badge badge-missing">Missing</span>
+            </div>
+            <p class="dash-desc">
+              No memory usage or process inspection APIs.
+            </p>
+          </div>
+
+          <div class="dash-card status-missing">
+            <div class="dash-header">
+              <span class="dash-title">Network</span>
+              <span class="dash-badge badge-missing">Missing</span>
+            </div>
+            <p class="dash-desc">
+              No native API for host network interface information.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ───────── Research Section ───────── -->
+    <section id="research" class="page-section">
+      <div class="card">
+        <h2>Research: Native API Analysis</h2>
+
+        <p class="section-label">Coverage Analysis (Exploratory)</p>
+
+        <ul class="coverage-list">
+          <li><strong>Environment</strong> — Well supported.</li>
+          <li><strong>Filesystem</strong> — Core operations available.</li>
+          <li><strong>System Information</strong> — Limited introspection.</li>
+          <li><strong>Process / Memory</strong> — Missing.</li>
+          <li><strong>Network</strong> — Missing.</li>
+        </ul>
+
+        <p class="section-label">Observed Native API Gaps</p>
+
+        <ul class="api-list">
+          <li>
+            <code>Neutralino.computer.getArch()</code>
+            <em>Not implemented.</em>
+          </li>
+          <li>
+            <code>Neutralino.filesystem.getCwd()</code>
+            <em>Not implemented.</em>
+          </li>
+          <li>
+            <code>Neutralino.computer.getMemoryInfo()</code>
+            <em>Not implemented.</em>
+          </li>
+          <li>
+            <code>Neutralino.computer.getDiskUsage()</code>
+            <em>Not implemented.</em>
+          </li>
+          <li>
+            <code>Neutralino.computer.getNetworkInterfaces()</code>
+            <em>Not implemented.</em>
+          </li>
+        </ul>
+
+        <p class="section-label">Design Considerations</p>
+
+        <p>
+          Extending the native API surface should maintain:
+          cross-platform consistency,
+          compatibility with <code>nativeAllowList</code>,
+          minimal binary size impact,
+          and avoidance of heavy third-party dependencies.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Neutralino client -->
+  <script src="/js/neutralino.js"></script>
+  <!-- App logic -->
+  <script src="/js/main.js"></script>
+
+</body>
+</html>
